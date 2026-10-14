@@ -2649,3 +2649,8 @@ sinc-wave:focus-visible {
 
 .detail-sdr .detail-link:hover { border-color: #ff887c70; }
 .detail-sdr .detail-link:focus-visible { outline: 1px solid #ff887c; outline-offset: 3px; }
+
+/* Keep folder surfaces steady while only their contents change. */
+.page-home .folder-nav.is-switching .folder .folder-panel {
+  transition: none;
+}

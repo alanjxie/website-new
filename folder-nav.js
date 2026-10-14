@@ -9,16 +9,57 @@
       folder.querySelector('.folder-panel').inert = !open;
     };
     const hasDetail = () => folders.some(folder => folder.querySelector('.folder-panel').dataset.detailOpen === 'true');
-    const closeAll = () => folders.forEach(folder => setOpen(folder, false));
+    let switchVersion = 0;
+    let animations = [];
+    const cancelSwitch = () => {
+      switchVersion++;
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      nav.classList.remove('is-switching');
+    };
+    const closeAll = () => {
+      cancelSwitch();
+      folders.forEach(folder => setOpen(folder, false));
+    };
+    const openSection = async folder => {
+      cancelSwitch();
+      const current = folders.find(item => item.classList.contains('is-open'));
+      if (current === folder) { closeAll(); return; }
+      const panel = folder.querySelector('.folder-panel');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const version = switchVersion;
+      const animateContent = (surface, frames, duration) => {
+        const running = [...surface.children].filter(child => !child.hidden)
+          .map(child => child.animate(frames, { duration, easing: 'ease-out', fill: 'both' }));
+        animations.push(...running);
+        return Promise.all(running.map(animation => animation.finished.catch(() => {})));
+      };
+      if (current && !reducedMotion && panel.animate) {
+        nav.classList.add('is-switching');
+        await animateContent(current.querySelector('.folder-panel'), [
+          { opacity: 1 }, { opacity: 0.25 },
+        ], 110);
+        if (version !== switchVersion) return;
+      }
+      // Clear detail state before opening the destination in the same frame.
+      folders.forEach(item => { if (item !== folder) setOpen(item, false); });
+      setOpen(folder, true);
+      animations.forEach(animation => animation.cancel());
+      animations = [];
+      if (current && !reducedMotion && panel.animate) {
+        await animateContent(panel, [
+          { opacity: 0.25, transform: 'translateX(6px)' },
+          { opacity: 1, transform: 'translateX(0)' },
+        ], 150);
+        if (version !== switchVersion) return;
+      }
+      cancelSwitch();
+    };
     folders.forEach(folder => {
       const panel = folder.querySelector('.folder-panel');
       panel.addEventListener('click', event => event.stopPropagation());
       folder.querySelector('button').addEventListener('click', () => {
-        // Folder tabs lie outside a detail panel: dismiss, rather than navigate away.
-        if (hasDetail()) { closeAll(); return; }
-        const opening = !folder.classList.contains('is-open');
-        closeAll();
-        setOpen(folder, opening);
+        openSection(folder);
       });
       folder.querySelector('.folder-close').addEventListener('click', () => {
         closeAll();
@@ -39,7 +80,7 @@
       // Use the original event path even if a Back action removed its target.
       const path = event.composedPath();
       if (folders.some(folder => path.includes(folder.querySelector('.folder-panel')))) return;
-      if (hasDetail() || !path.includes(nav)) closeAll();
+      if (!path.includes(nav)) closeAll();
     });
     nav.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || hasDetail()) return;
