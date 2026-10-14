@@ -17,7 +17,7 @@ window.PortfolioData = {
     {
       id: 'gtri', organization: 'GTRI-ICL', role: 'Electrical Engineering Intern',
       description: 'Focusing on 5G and wireless communication.',
-      summary: '', body: ["At GTRI my work primarily focuses on building 5G networks and additions that allow for data acquisition. I've worked on adding IMS, allowing for VoNR, an xApp for user control, and brought up a full RU-DU-CU stack gNB that broadcasts real samples in the air. Through the internship I've learned software like linux, kubernetes, docker, and I'm continuing to discover more about the intracacies of 5G, particularly uplink/downlink messages and troubleshooting COTS UE connectivity."], links: [], attachments: [{}, {}, {}],
+      summary: '', body: ["At GTRI my work primarily focuses on building 5G networks and additions that allow for data acquisition. I've worked on adding IMS, allowing for VoNR, an xApp for user control, and brought up a full RU-DU-CU stack gNB that broadcasts real samples in the air. Through the internship I've learned software like linux, kubernetes, docker, and I'm continuing to discover more about the intracacies of 5G, particularly uplink/downlink messages and troubleshooting COTS UE connectivity."], links: [], showLinks: false, showAttachments: false, attachments: [],
     },
   ],
 };

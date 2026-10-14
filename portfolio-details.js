@@ -79,7 +79,8 @@
     });
     const heading = node('h2', 'detail-title', entry.title || entry.organization);
     heading.tabIndex = -1;
-    view.append(toolbar, heading, node('p', 'detail-category', entry.category || entry.role), contentSection(entry), linksSection(entry.links));
+    view.append(toolbar, heading, node('p', 'detail-category', entry.category || entry.role), contentSection(entry));
+    if (entry.showLinks !== false) view.append(linksSection(entry.links));
     if (entry.showAttachments !== false) view.append(attachmentsSection(entry.attachments));
     return { view, heading };
   }
