@@ -9,7 +9,8 @@
   };
   function renderExperience(entry) {
     const card = element('article', 'experience-card');
-    if (entry.id === 'gtri') card.dataset.experienceDetail = entry.id;
+    if (entry.id) card.dataset.experienceDetail = entry.id;
+    if (!entry.organization) card.classList.add('is-untitled');
     card.append(element('h3', 'experience-title', entry.organization), element('p', 'experience-role', entry.role));
     if (entry.dates || entry.location) card.append(element('p', 'experience-meta', [entry.dates, entry.location].filter(Boolean).join(' · ')));
     for (const line of [entry.description].flat().filter(Boolean)) card.append(element('p', '', line));

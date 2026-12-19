@@ -46,9 +46,15 @@
   }
   function contentSection(entry) {
     const content = node('div', 'detail-content');
-    if (entry.summary || entry.description) content.append(node('p', '', entry.summary || entry.description));
+    if (entry.summary || entry.description) content.append(node('p', 'detail-summary', entry.summary || entry.description));
     for (const block of [entry.body || []].flat()) {
       if (typeof block === 'string') { content.append(node('p', '', block)); continue; }
+      if (block.heading) {
+        const section = node('section', 'detail-text-section');
+        section.append(node('h3', '', block.heading), node('p', '', block.text));
+        content.append(section);
+        continue;
+      }
       const url = safeURL(block.url);
       if (block.type === 'image' && url) {
         const image = node('img'); image.src = url; image.alt = block.alt || ''; content.append(image);
@@ -60,8 +66,33 @@
     }
     return content;
   }
+  function descriptionLayout(entry, kind) {
+    const layout = node('div', 'detail-description-layout');
+    layout.append(contentSection(entry));
+    const isProject = kind === 'Projects';
+    const media = node('aside', isProject ? 'detail-image-slots' : 'detail-logo-slot');
+    media.setAttribute('aria-label', isProject ? 'Project images' : 'Company logo');
+    const items = isProject ? Array.from({ length: 3 }, (_, i) => entry.images?.[i] || {}) : [entry.logo || {}];
+    items.forEach((item, index) => {
+      const slot = node('figure', 'detail-media-slot');
+      const url = safeURL(item.url);
+      if (url) {
+        const image = node('img');
+        image.src = url;
+        image.alt = item.alt || (isProject ? `${entry.title} image ${index + 1}` : `${entry.organization} logo`);
+        image.loading = isProject ? 'lazy' : 'eager';
+        slot.append(image);
+      } else {
+        slot.classList.add('is-empty');
+        slot.append(node('span', '', isProject ? `Image ${index + 1}` : 'Company logo'));
+      }
+      media.append(slot);
+    });
+    layout.append(media);
+    return layout;
+  }
   function detailView(entry, kind, back) {
-    const view = node('section', `portfolio-detail${entry.id === 'sdr' ? ' detail-sdr' : ''}`);
+    const view = node('section', `portfolio-detail${entry.id === 'sdr' ? ' detail-sdr' : ''}${kind === 'Experience' ? ' detail-experience' : ' detail-project'}`);
     const toolbar = node('div', 'detail-toolbar');
     const backButton = node('button', '', `← ${kind}`);
     backButton.type = 'button';
@@ -79,7 +110,8 @@
     });
     const heading = node('h2', 'detail-title', entry.title || entry.organization);
     heading.tabIndex = -1;
-    view.append(toolbar, heading, node('p', 'detail-category', entry.category || entry.role), contentSection(entry));
+    if (!entry.title && !entry.organization) heading.setAttribute('aria-label', 'Untitled experience');
+    view.append(toolbar, heading, node('p', 'detail-category', entry.category || entry.role), descriptionLayout(entry, kind));
     if (entry.showLinks !== false) view.append(linksSection(entry.links));
     if (entry.showAttachments !== false) view.append(attachmentsSection(entry.attachments));
     return { view, heading };
@@ -157,7 +189,7 @@
       folder.addEventListener('folderclose', onFolderClose);
     } else {
       dialog = node('dialog', 'standalone-detail');
-      dialog.setAttribute('aria-label', entry.title || entry.organization);
+      dialog.setAttribute('aria-label', entry.title || entry.organization || 'Untitled experience');
       dialog.append(view); document.body.append(dialog);
       dialog.addEventListener('cancel', event => { event.preventDefault(); back(); });
       dialog.addEventListener('click', event => { if (event.target === dialog) restore(); });
@@ -172,7 +204,7 @@
     if (!entry) return;
     trigger.tabIndex = 0;
     trigger.setAttribute('role', 'button');
-    trigger.setAttribute('aria-label', `Open ${entry.title || entry.organization} details`);
+    trigger.setAttribute('aria-label', `Open ${entry.title || entry.organization || 'untitled experience'} details`);
     trigger.classList.add('detail-trigger');
     trigger.addEventListener('click', event => {
       if (event.target.closest('a, button')) return;

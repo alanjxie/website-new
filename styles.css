@@ -2654,3 +2654,97 @@ sinc-wave:focus-visible {
 .page-home .folder-nav.is-switching .folder .folder-panel {
   transition: none;
 }
+
+/* Description media uses the same layout for every project and experience. */
+.detail-description-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, .42fr);
+  gap: clamp(20px, 4vw, 48px);
+  align-items: start;
+}
+.detail-image-slots { display: grid; gap: 14px; }
+.detail-media-slot {
+  margin: 0;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border: 1px solid #d6a7c52e;
+  border-radius: 4px;
+  background: #b68bc006;
+}
+.detail-media-slot.is-empty {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  color: #ad97ad;
+  font-size: .875rem;
+}
+.detail-media-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.detail-logo-slot .detail-media-slot { aspect-ratio: 1; }
+.detail-logo-slot .detail-media-slot img { object-fit: contain; padding: 12px; }
+@media (max-width: 600px) {
+  .detail-description-layout { grid-template-columns: minmax(0, 1fr); }
+  .detail-image-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .detail-logo-slot { width: min(140px, 100%); }
+}
+
+/* Experience descriptions read as two quiet sections beside the company wordmark. */
+.detail-experience .detail-description-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, .44fr);
+  border-top: 1px solid #b9718728;
+  margin-top: 1.5rem;
+  padding-top: 1.75rem;
+}
+.detail-experience .detail-content { margin-top: 0; padding-top: 0; border-top: 0; min-height: 0; }
+.detail-experience .detail-summary { color: #d3bbc9; margin-bottom: 1.75rem; }
+.detail-experience .detail-text-section + .detail-text-section {
+  border-top: 1px solid #b9718720;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+.detail-experience .detail-text-section h3 {
+  margin: 0 0 .65rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #e8b5c0;
+}
+.detail-experience .detail-text-section p { max-width: 62ch; }
+.detail-experience .detail-logo-slot { padding-top: .25rem; }
+.detail-experience .detail-logo-slot .detail-media-slot {
+  aspect-ratio: auto;
+  padding: 22px 18px;
+  background: #ffffff03;
+}
+.detail-experience .detail-logo-slot .detail-media-slot img { width: 100%; height: auto; padding: 0; }
+@media (max-width: 600px) {
+  .detail-experience .detail-description-layout { grid-template-columns: minmax(0, 1fr); }
+  .detail-experience .detail-logo-slot { grid-row: 1; width: min(280px, 100%); }
+}
+
+/* A compact project gallery balances the description instead of trailing below it. */
+.detail-project .detail-description-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(180px, 22vw, 260px);
+  gap: clamp(20px, 3vw, 36px);
+  border-top: 1px solid #b9718728;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+.detail-project .detail-content {
+  margin-top: 0;
+  padding-block: 0;
+  border-top: 0;
+  min-height: 0;
+}
+.detail-project .detail-content p { max-width: 62ch; }
+.detail-project .detail-image-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.detail-project .detail-media-slot { aspect-ratio: 16 / 9; }
+.detail-project .detail-media-slot:first-child { grid-column: 1 / -1; }
+@media (max-width: 760px) {
+  .detail-project .detail-description-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .detail-project .detail-image-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .detail-project .detail-media-slot { aspect-ratio: 4 / 3; }
+  .detail-project .detail-media-slot:first-child { grid-column: auto; }
+}
+
+/* Reserved experience: intentionally blank until its content is supplied. */
+.experience-card.is-untitled { min-height: 100px; border-style: dashed; }

@@ -80,7 +80,8 @@
       // Use the original event path even if a Back action removed its target.
       const path = event.composedPath();
       if (folders.some(folder => path.includes(folder.querySelector('.folder-panel')))) return;
-      if (!path.includes(nav)) closeAll();
+      if (!path.includes(nav) || (nav.classList.contains('minimal-layout') &&
+          !folders.some(folder => path.includes(folder)))) closeAll();
     });
     nav.addEventListener('keydown', event => {
       if (event.key !== 'Escape' || hasDetail()) return;
