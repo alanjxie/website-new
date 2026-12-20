@@ -21,16 +21,6 @@
     frame = null;
     ctx.clearRect(0, 0, width, height);
   }
-  function protectContent() {
-    // Clear these areas even when a control has a transparent background.
-    document.querySelectorAll('button, a, [role="button"], .minimal-header, .portrait-space, .folder-panel').forEach(element => {
-      const style = getComputedStyle(element);
-      if (style.visibility === 'hidden' || style.display === 'none') return;
-      for (const rect of element.getClientRects()) {
-        if (rect.width && rect.height) ctx.clearRect(rect.left - 10, rect.top - 10, rect.width + 20, rect.height + 20);
-      }
-    });
-  }
   function draw(now) {
     frame = null;
     const elapsed = now - started;
@@ -65,7 +55,6 @@
       ctx.arc(x, y, meteor.thickness * .8, 0, Math.PI * 2);
       ctx.fill();
     });
-    protectContent();
     if (!still) frame = requestAnimationFrame(draw);
   }
   function makeMeteor(born) {

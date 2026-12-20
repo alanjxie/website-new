@@ -75,6 +75,7 @@
     const items = isProject ? Array.from({ length: 3 }, (_, i) => entry.images?.[i] || {}) : [entry.logo || {}];
     items.forEach((item, index) => {
       const slot = node('figure', 'detail-media-slot');
+      if (!isProject && item.background === 'light') slot.classList.add('has-light-background');
       const url = safeURL(item.url);
       if (url) {
         const image = node('img');

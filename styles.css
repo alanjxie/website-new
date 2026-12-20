@@ -2748,3 +2748,6 @@ sinc-wave:focus-visible {
 
 /* Reserved experience: intentionally blank until its content is supplied. */
 .experience-card.is-untitled { min-height: 100px; border-style: dashed; }
+
+/* Preserve the official blue wordmark with a contrasting logo backdrop. */
+.detail-logo-slot .detail-media-slot.has-light-background { background: #f2eef4; }

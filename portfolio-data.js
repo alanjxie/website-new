@@ -21,8 +21,10 @@ window.PortfolioData = {
       summary: '', body: [{"type": "text", "heading": "5G network development", "text": "At GTRI my work primarily focuses on building 5G networks and additions that allow for data acquisition. I've worked on adding IMS, allowing for VoNR, an xApp for user control, and brought up a full RU-DU-CU stack gNB that broadcasts real samples in the air."}, {"type": "text", "heading": "Tools & learning", "text": "Through the internship I've learned software like linux, kubernetes, docker, and I'm continuing to discover more about the intracacies of 5G, particularly uplink/downlink messages and troubleshooting COTS UE connectivity."}], links: [], showLinks: false, showAttachments: false, attachments: [],
     },
     {
-      id: 'experience-next', organization: '', role: '', description: '',
-      summary: '', body: [], logo: {}, links: [], attachments: [],
+      id: 'lockheed-martin', organization: 'Lockheed Martin',
+      role: "Incoming RF Intern · Summer '27",
+      description: 'Incoming within the RMS Division at Syracuse, NY.',
+      summary: '', body: [], logo: { url: 'images/lockheed-martin-logo.svg', alt: 'Lockheed Martin logo', background: 'light' }, links: [], attachments: [],
       showLinks: false, showAttachments: false,
     },
   ],
