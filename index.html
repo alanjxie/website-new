@@ -2,8 +2,9 @@
 <html lang="en" class="minimal-theme">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Alan Xie</title>
+    <script src="startup-reveal.js?v=45f9c3568f"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,11 +12,12 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=fb2e3bbf6f" />
-    <link rel="stylesheet" href="minimal.css?v=0b56dce09e" />
+    <link rel="stylesheet" href="styles.css?v=c836bb3e81" />
+    <link rel="stylesheet" href="minimal.css?v=b0d6af2796" />
   </head>
   <body class="theme-cosmic page-home minimal-home">
     <a class="skip-link" href="#main">Skip to content</a>
+    <div class="startup-veil" aria-hidden="true"></div>
     <div class="celestial-decoration" aria-hidden="true">
       <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -62,8 +64,30 @@
       </svg>
     </div>
     <canvas class="meteor-shower" aria-hidden="true"></canvas>
+    <canvas class="supernova-aura" aria-hidden="true"></canvas>
     <header class="minimal-header">
       <span class="minimal-name">Alan Xie <span class="name-separator">·</span> EE @ GT</span>
+      <div class="supernova-controls">
+      <span class="supernova-notice" role="status" aria-live="polite"></span>
+      <button class="supernova-button" type="button" aria-label="Toggle supernova glow" aria-pressed="false" title="Supernova">
+        <svg class="supernova-sun" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <g transform="translate(34 34)">
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(0)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(30)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(60)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(90)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(120)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(150)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(180)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(210)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(240)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(270)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(300)" />
+            <path d="M -2.8 -14 L -5 -23 L 0 -31 L 5 -23 L 2.8 -14 Z" transform="rotate(330)" />
+          </g>
+        </svg>
+      </button>
+      </div>
     </header>
     <main id="main" class="minimal-layout folder-nav">
       <section class="introduction" aria-label="About me">
@@ -109,8 +133,8 @@
             <div class="folder-panel" id="folder-projects" role="region" aria-labelledby="title-projects" inert>
               <div class="folder-heading"><h2 id="title-projects">Projects</h2><button type="button" class="folder-close" aria-label="Close Projects">×</button></div>
               <ul class="folder-projects">
-                <li data-project-detail="sdr"><span class="portfolio-index">Signal processing</span><h3>SDR Signal Analysis and Demodulation</h3></li>
-                <li data-project-detail="rf"><span class="portfolio-index">RF Systems</span><h3>E2E RF Frontend System</h3></li>
+                <li data-project-detail="sdr"><span class="portfolio-index">Signal processing</span><h3>FM Radio Demodulation</h3></li>
+                <li data-project-detail="rf"><span class="portfolio-index">RF design</span><h3>Homemade RF Transmitter</h3></li>
               </ul>
             </div>
           </div>
@@ -135,11 +159,12 @@
       </div>
     </main>
     <script src="main.js"></script>
+    <script src="supernova.js?v=f5e5c1fcca"></script>
     <script src="orbital-decoration.js"></script>
     <script src="meteor-shower.js?v=979f5e3878"></script>
-    <script src="portfolio-data.js?v=5ed540ea06"></script>
+    <script src="portfolio-data.js?v=e8dd79a595"></script>
     <script src="experience.js?v=7df986a5d4"></script>
     <script src="folder-nav.js"></script>
-    <script src="portfolio-details.js?v=d72cb3eeb2"></script>
+    <script src="portfolio-details.js?v=62ddf85127"></script>
   </body>
 </html>

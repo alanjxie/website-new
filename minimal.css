@@ -231,3 +231,180 @@ body.minimal-home { --home-edge: clamp(64px, 10svh, 88px); }
 .collage-print:nth-child(3n + 1) img { border-color: #a47b96; }
 .collage-print:nth-child(3n + 2) img { border-color: #ad8580; }
 .collage-print:nth-child(3n) img { border-color: #8d79a4; }
+
+/* Two quiet curtains open vertically from the same center line over 1.4 seconds. */
+.startup-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  animation: arrival-finish 1400ms step-end forwards;
+}
+.startup-veil::before,
+.startup-veil::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: calc(50% + 1px);
+  animation-duration: 1400ms;
+  animation-timing-function: cubic-bezier(.65, 0, .35, 1);
+  animation-fill-mode: both;
+}
+.startup-veil::before {
+  top: 0;
+  background: linear-gradient(to top, #211721, #100e15 36px);
+  border-bottom: 1px solid #c28aa32e;
+  animation-name: arrival-open-up;
+}
+.startup-veil::after {
+  bottom: 0;
+  background: linear-gradient(to bottom, #211721, #100e15 36px);
+  border-top: 1px solid #c28aa32e;
+  animation-name: arrival-open-down;
+}
+/* Pause from the first styled frame, including tabs initially opened in the background. */
+.startup-pending .startup-veil,
+.startup-pending .startup-veil::before,
+.startup-pending .startup-veil::after,
+.startup-paused .startup-veil,
+.startup-paused .startup-veil::before,
+.startup-paused .startup-veil::after { animation-play-state: paused; }
+@keyframes arrival-open-up {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+@keyframes arrival-open-down {
+  from { transform: translateY(0); }
+  to { transform: translateY(100%); }
+}
+@keyframes arrival-finish {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .startup-veil { display: none; animation: none; }
+  .startup-veil::before, .startup-veil::after { animation: none; }
+}
+
+/* Persistent, user-controlled sunset bloom with no hard-edged cutouts. */
+.supernova-controls { position: relative; flex-shrink: 0; }
+.supernova-button {
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #cfb4c5;
+  cursor: pointer;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.supernova-button:hover, .supernova-button[aria-pressed="true"] { color: #f0b4ae; border-color: #dba2b57a; }
+.supernova-button:focus-visible { outline: 1px solid #e7acba; outline-offset: 4px; }
+.supernova-sun { display: block; width: 100%; height: 100%; }
+.supernova-notice {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  padding: .4rem .65rem;
+  border: 1px solid #bf8fa44a;
+  border-radius: 5px;
+  background: #241824;
+  color: #edb7be;
+  font-size: .8rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 160ms;
+  pointer-events: none;
+}
+.supernova-notice.is-visible { opacity: 1; visibility: visible; }
+.supernova-aura {
+  position: fixed;
+  inset: -5%;
+  width: 110%;
+  height: 110%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  mix-blend-mode: screen;
+  transform: translateY(3%) scale(.97);
+  transition: opacity 1400ms cubic-bezier(.45, 0, .3, 1), transform 1800ms cubic-bezier(.45, 0, .3, 1), visibility 0s linear 1800ms;
+}
+.supernova-active .supernova-aura {
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 1600ms cubic-bezier(.45, 0, .3, 1), transform 2200ms cubic-bezier(.45, 0, .3, 1), visibility 0s;
+}
+@media (max-width: 700px) {
+  .minimal-home .minimal-header { flex-direction: row; align-items: center; justify-content: space-between; padding-block: 5px; gap: 10px; }
+  .minimal-header .minimal-name { font-size: clamp(.85rem, 3.8vw, 1.15rem); }
+  .supernova-button { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .supernova-aura, .supernova-active .supernova-aura { transform: none; transition: opacity 600ms ease, visibility 0s linear 600ms; }
+  .supernova-active .supernova-aura { transition-delay: 0s; }
+}
+
+/* Phone-only flow: text determines page height instead of squeezing into one screen. */
+@media (max-width: 700px), (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  body.minimal-home { height: auto; min-height: 100svh; }
+  .minimal-home .minimal-header,
+  .minimal-home .minimal-layout { width: calc(100% - 40px); }
+  .minimal-home .minimal-header {
+    height: auto;
+    min-height: 60px;
+    padding-top: max(8px, env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+  .minimal-header .minimal-name { font-size: .95rem; }
+  .minimal-home .supernova-button { width: 44px; height: 44px; }
+  .minimal-home main#main.minimal-layout {
+    display: block;
+    flex: 1 0 auto;
+    min-height: auto;
+    margin-top: 8px;
+    margin-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+  .minimal-home .introduction {
+    display: grid;
+    grid-template-rows: clamp(180px, 56vw, 260px) auto;
+    gap: 20px;
+  }
+  .minimal-about p { font-size: 1rem; line-height: 1.6; }
+  .minimal-about h1 { margin-bottom: 12px; }
+  .minimal-home .minimal-right {
+    display: grid;
+    grid-template-rows: auto auto;
+    gap: 24px;
+    margin-top: 28px;
+  }
+  .minimal-home .destination-blocks { grid-template-rows: auto auto; }
+  .minimal-home .folder .folder-tab {
+    min-height: 88px;
+    height: auto;
+    padding: 20px 0;
+    font-size: clamp(2rem, 8vw, 2.6rem);
+  }
+  .minimal-home .minimal-contact { padding: 20px 0 0; }
+  .minimal-contact h2 { margin-bottom: 16px; font-size: 1.5rem; }
+  .minimal-contact .contact-links { gap: 12px; }
+  .minimal-contact .contact-links li { grid-template-columns: 64px minmax(0, 1fr); gap: 12px; }
+  .minimal-home .folder-nav .folder .folder-panel {
+    top: calc(64px + env(safe-area-inset-top));
+    left: 12px;
+    right: auto;
+    width: calc(100% - 24px);
+    min-height: 0;
+    max-height: calc(100dvh - 64px - env(safe-area-inset-top) - max(12px, env(safe-area-inset-bottom)));
+    padding: 20px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .minimal-home .folder-heading { gap: 12px; margin-bottom: 20px; }
+  .minimal-home .folder-heading h2 { font-size: 1.5rem; }
+}

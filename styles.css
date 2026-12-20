@@ -2702,7 +2702,7 @@ sinc-wave:focus-visible {
   margin-top: 1.5rem;
   padding-top: 1.5rem;
 }
-.detail-experience .detail-text-section h3 {
+.portfolio-detail .detail-text-section h3 {
   margin: 0 0 .65rem;
   font-size: 1rem;
   font-weight: 500;
@@ -2751,3 +2751,5 @@ sinc-wave:focus-visible {
 
 /* Preserve the official blue wordmark with a contrasting logo backdrop. */
 .detail-logo-slot .detail-media-slot.has-light-background { background: #f2eef4; }
+
+.detail-project .detail-text-section { margin-bottom: 1.25rem; }

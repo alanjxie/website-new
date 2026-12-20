@@ -48,7 +48,15 @@
     const content = node('div', 'detail-content');
     if (entry.summary || entry.description) content.append(node('p', 'detail-summary', entry.summary || entry.description));
     for (const block of [entry.body || []].flat()) {
-      if (typeof block === 'string') { content.append(node('p', '', block)); continue; }
+      if (typeof block === 'string') {
+        const label = block.match(/^(Tools Used|Purpose|Current Next Steps|Results):\s*/);
+        if (label) {
+          const section = node('section', 'detail-text-section');
+          section.append(node('h3', '', `${label[1]}:`), node('p', '', block.slice(label[0].length)));
+          content.append(section);
+        } else content.append(node('p', '', block));
+        continue;
+      }
       if (block.heading) {
         const section = node('section', 'detail-text-section');
         section.append(node('h3', '', block.heading), node('p', '', block.text));
