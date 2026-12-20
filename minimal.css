@@ -193,3 +193,41 @@ body.minimal-home { --home-edge: clamp(64px, 10svh, 88px); }
 .name-separator { color: #e7a4b2; margin-inline: .25em; }
 
 .minimal-home .portfolio-detail h3 { font-family: var(--font-display); }
+
+/* A loose pile of college snapshots, built around the original centered portrait. */
+.collage-space { position: relative; }
+.collage-print {
+  position: absolute;
+  left: var(--photo-x);
+  top: var(--photo-y);
+  width: var(--photo-width);
+  height: var(--photo-height);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%) rotate(var(--photo-angle));
+  z-index: var(--photo-layer);
+}
+.collage-print img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: clamp(2px, .3vw, 4px) solid #a47b96;
+  border-radius: 2px;
+  box-shadow: 0 5px 14px #0007;
+}
+.introduction .collage-space .portrait-frame {
+  z-index: 10;
+  border: clamp(2px, .3vw, 4px) solid #cf968f;
+  border-radius: 2px;
+  box-shadow: 0 6px 18px #0008;
+}
+
+/* Quiet sunset variation across the scattered photo borders. */
+.collage-print:nth-child(3n + 1) img { border-color: #a47b96; }
+.collage-print:nth-child(3n + 2) img { border-color: #ad8580; }
+.collage-print:nth-child(3n) img { border-color: #8d79a4; }
